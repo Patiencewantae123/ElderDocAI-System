@@ -122,6 +122,9 @@ from api.profile import router as profile_router
 from api.medication import router as medication_router
 from api.appointment import router as appointment_router
 from api.reminder import router as reminder_router
+from api.check_ins import router as check_ins_router
+from api.exercise import router as exercise_router
+from api.blood_pressure import router as blood_pressure_router
 
 
 # ============================================================
@@ -165,6 +168,7 @@ app.add_middleware(
     allow_methods=[
         "GET",
         "POST",
+        "PATCH",
         "PUT",
         "DELETE",
         "OPTIONS"
@@ -182,6 +186,9 @@ app.include_router(profile_router)
 app.include_router(medication_router)
 app.include_router(appointment_router)
 app.include_router(reminder_router)
+app.include_router(check_ins_router)
+app.include_router(exercise_router)
+app.include_router(blood_pressure_router)
 
 
 # ============================================================

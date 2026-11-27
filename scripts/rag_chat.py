@@ -34,6 +34,7 @@ Important:
 """
 
 import json
+import os
 from pathlib import Path
 
 import ollama
@@ -48,7 +49,10 @@ from scripts.adaptive_decision_controller import make_reliability_decision
 # Configuration
 # ============================================================
 
-LLM_MODEL = "llama3.2:latest"
+LLM_MODEL = os.getenv(
+    "ELDERDOCAI_LLM_MODEL",
+    "llama3.2:latest"
+)
 
 
 # ============================================================
