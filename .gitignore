@@ -38,3 +38,12 @@ datasets/elderdocai_geriLit/raw/
 /erschosun*
 /s -ExecutionPolicy*
 /data/evaluation_results/llm_baselines/llm_baselines_console_output.txt
+
+# Application database & SQLite artifacts - never commit (Phase 8D-2B containment)
+/carebuddy.db
+*.db
+*.sqlite
+*.sqlite3
+*.db-journal
+*.db-wal
+*.db-shm
