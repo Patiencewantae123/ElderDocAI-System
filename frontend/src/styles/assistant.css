@@ -1,0 +1,119 @@
+/* ============================================================
+   ElderDocAI AI Assistant — Phase 4
+   ============================================================ */
+
+.dash-messages {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  max-height: 400px;
+  overflow-y: auto;
+  padding-right: var(--space-2);
+}
+
+.dash-msg {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.dash-msg__role {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+}
+
+.dash-msg--assistant .dash-msg__role {
+  color: var(--color-primary);
+  align-self: flex-start;
+}
+
+.dash-msg--user .dash-msg__role {
+  color: var(--color-text-secondary);
+  align-self: flex-end;
+}
+
+.dash-msg__content {
+  padding: var(--space-4) var(--space-5);
+  border-radius: var(--radius-lg);
+  font-size: var(--font-size-body-lg);
+  line-height: var(--line-height-relaxed);
+  color: var(--color-text-primary);
+  white-space: pre-line;
+  word-break: break-word;
+}
+
+.dash-msg--user .dash-msg__content {
+  background: var(--color-primary-light);
+  border: var(--border-width) solid var(--color-primary-border);
+  margin-left: var(--space-10);
+}
+
+.dash-msg--assistant .dash-msg__content {
+  background: var(--color-surface-subtle);
+  border: var(--border-width) solid var(--border-color);
+  margin-right: var(--space-10);
+}
+
+.dash-chat__status {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+  min-height: 1.25em;
+}
+
+.dash-sources {
+  border: var(--border-width) solid var(--border-color);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+.dash-sources summary {
+  cursor: pointer;
+  padding: var(--space-3) var(--space-4);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-secondary);
+}
+.dash-sources summary:hover {
+  color: var(--color-primary);
+}
+.dash-sources summary:focus-visible {
+  outline: 3px solid var(--color-primary-border);
+  outline-offset: 2px;
+}
+.dash-sources ul {
+  list-style: none;
+  margin: 0;
+  padding: 0 var(--space-4) var(--space-3);
+}
+.dash-sources li {
+  padding: var(--space-2) 0;
+  border-top: var(--border-width) solid var(--border-color);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+  word-break: break-word;
+}
+
+.dash-examples {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  width: 100%;
+}
+.dash-example-item {
+  text-align: left;
+  min-height: 44px;
+  padding: var(--space-2) var(--space-4);
+  border: var(--border-width) solid var(--color-primary-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--color-primary);
+  font-size: var(--font-size-body);
+  cursor: pointer;
+  width: 100%;
+}
+.dash-example-item:hover {
+  background: var(--color-primary-light);
+}
+.dash-example-item:focus-visible {
+  outline: 3px solid var(--color-primary-border);
+  outline-offset: 2px;
+}

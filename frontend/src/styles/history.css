@@ -1,0 +1,109 @@
+/* ============================================================
+   ElderDocAI History & Analytics — Phase 7E
+   ============================================================ */
+
+.history {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.hist-controls {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+
+.hist-control-label {
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-primary);
+}
+
+.hist-control-input {
+  min-height: 44px;
+  padding: 0 var(--space-3);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-body);
+  color: var(--color-text-primary);
+  background: var(--color-surface);
+}
+
+.hist-control-input:focus-visible {
+  outline: 3px solid var(--color-primary-border);
+  outline-offset: 2px;
+}
+
+.hist-warning {
+  color: var(--color-danger);
+  font-weight: var(--font-weight-semibold);
+}
+
+.hist-hint {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+}
+
+.hist-sections {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+.hist-summary {
+  display: flex;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+  font-size: var(--font-size-body-lg);
+  color: var(--color-text-primary);
+}
+
+.hist-breakdown {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  align-items: center;
+  margin: var(--space-3) 0;
+}
+
+.hist-breakdown__title {
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-secondary);
+}
+
+.hist-chip {
+  padding: var(--space-1) var(--space-3);
+  border: var(--border-width) solid var(--border-color);
+  border-radius: var(--radius-full);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+  background: var(--color-surface);
+}
+
+.hist-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.hist-row {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-3) var(--space-4);
+  border: var(--border-width) solid var(--border-color);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+
+.hist-row__main {
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-primary);
+}
+
+.hist-row__sub {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+  word-break: break-word;
+}

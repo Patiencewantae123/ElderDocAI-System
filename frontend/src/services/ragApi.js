@@ -100,3 +100,104 @@ export async function getUserMedications(userId) {
   return await response.json();
 
 }
+
+
+// Update Medication (partial update)
+export async function updateMedication(medicationId, updates) {
+
+  const response = await fetch(
+    `${BASE_URL}/medications/${medicationId}`,
+    {
+      method: "PATCH",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(updates),
+    }
+  );
+
+  if (!response.ok) {
+    throw new Error("Failed to update medication");
+  }
+
+  return await response.json();
+
+}
+
+
+// Delete Medication
+export async function deleteMedication(medicationId) {
+
+  const response = await fetch(
+    `${BASE_URL}/medications/${medicationId}`,
+    {
+      method: "DELETE",
+    }
+  );
+
+  if (!response.ok) {
+    throw new Error("Failed to delete medication");
+  }
+
+  return await response.json();
+
+}
+
+
+// Get User Appointments
+export async function getAppointments(userId) {
+
+  const response = await fetch(
+    `${BASE_URL}/appointments/?user_id=${userId}`
+  );
+
+  if (!response.ok) {
+    throw new Error("Failed to load appointments");
+  }
+
+  return await response.json();
+
+}
+
+
+// Save Appointment
+export async function saveAppointment(appointment) {
+
+  const response = await fetch(`${BASE_URL}/appointments/`, {
+
+    method: "POST",
+
+    headers: {
+      "Content-Type": "application/json",
+    },
+
+    body: JSON.stringify(appointment),
+
+  });
+
+  if (!response.ok) {
+    throw new Error("Failed to save appointment");
+  }
+
+  return await response.json();
+
+}
+
+
+// Delete Appointment
+export async function deleteAppointment(appointmentId) {
+
+  const response = await fetch(
+    `${BASE_URL}/appointments/${appointmentId}`,
+    {
+      method: "DELETE",
+    }
+  );
+
+  if (!response.ok) {
+    throw new Error("Failed to delete appointment");
+  }
+
+  return await response.json();
+
+}

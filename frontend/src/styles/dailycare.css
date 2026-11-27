@@ -1,0 +1,142 @@
+/* ============================================================
+   ElderDocAI Daily Care — Phase 7B
+   ============================================================ */
+
+.care-date {
+  font-size: var(--font-size-body);
+  color: var(--color-text-secondary);
+  margin: 0 0 var(--space-4);
+}
+
+.care-checkin {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.care-mood {
+  border: none;
+  padding: 0;
+  margin: 0;
+}
+
+.care-mood__legend {
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-body);
+  color: var(--color-text-primary);
+  margin-bottom: var(--space-3);
+}
+
+.care-mood__options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.care-mood__option {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  min-width: 72px;
+  min-height: 68px;
+  padding: var(--space-2);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  cursor: pointer;
+}
+
+.care-mood__option:hover {
+  border-color: var(--color-primary-border);
+}
+
+.care-mood__option.is-selected {
+  border-color: var(--color-primary);
+  background: var(--color-primary-light);
+}
+
+.care-mood__option:focus-visible {
+  outline: 3px solid var(--color-primary-border);
+  outline-offset: 2px;
+}
+
+.care-mood__icon {
+  font-size: 1.6rem;
+  line-height: 1;
+}
+
+.care-mood__label {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-primary);
+  text-align: center;
+}
+
+.care-note {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.care-note__label {
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-primary);
+}
+
+.care-note__input {
+  min-height: 88px;
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-body);
+  font-family: inherit;
+  color: var(--color-text-primary);
+  background: var(--color-surface);
+  resize: vertical;
+}
+
+.care-note__input:focus-visible {
+  outline: 3px solid var(--color-primary-border);
+  outline-offset: 2px;
+  border-color: var(--color-primary-border);
+}
+
+.care-future {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-3);
+}
+
+.care-future__item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border: 1px dashed var(--border-color);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-subtle);
+  color: var(--color-text-secondary);
+}
+
+.care-future__icon {
+  display: flex;
+  color: var(--color-text-muted);
+}
+
+.care-future__label {
+  font-weight: var(--font-weight-medium);
+}
+
+.care-future__badge {
+  margin-left: auto;
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+}
+
+@media (min-width: 640px) {
+  .care-future {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}

@@ -1,0 +1,156 @@
+/* ============================================================
+   ElderDocAI Appointment Manager — Phase 6D
+   ============================================================ */
+
+.appt-manager {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.appt-feedback {
+  display: flex;
+  align-items: center;
+}
+
+.appt-toolbar {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.appt-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.appt-group__title {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--color-text-muted);
+}
+
+.appt-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.appt-item {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: var(--space-4);
+  border: var(--border-width) solid var(--border-color);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+
+.appt-item__info {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.appt-item__title {
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-body-lg);
+  color: var(--color-text-primary);
+}
+
+.appt-item__datetime {
+  font-size: var(--font-size-body);
+  color: var(--color-text-secondary);
+}
+
+.appt-item__location {
+  font-size: var(--font-size-body);
+  color: var(--color-text-secondary);
+}
+
+.appt-item__notes {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+  word-break: break-word;
+}
+
+.appt-item__actions {
+  display: flex;
+  gap: var(--space-2);
+  flex: 0 0 auto;
+}
+
+.appt-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.appt-form__field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.appt-form__label {
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-body);
+  color: var(--color-text-primary);
+}
+
+.appt-form__input {
+  min-height: 48px;
+  padding: 0 var(--space-4);
+  border: var(--border-width) solid var(--border-color);
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-body);
+  color: var(--color-text-primary);
+  background: var(--color-surface);
+  width: 100%;
+}
+
+.appt-form__input:focus-visible {
+  outline: 3px solid var(--color-primary-border);
+  outline-offset: 2px;
+  border-color: var(--color-primary-border);
+}
+
+.appt-form textarea.appt-form__input {
+  min-height: 72px;
+  padding: var(--space-3) var(--space-4);
+  resize: vertical;
+}
+
+.appt-form__actions {
+  display: flex;
+  gap: var(--space-3);
+}
+
+.appt-confirm {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.appt-confirm__text {
+  font-size: var(--font-size-body-lg);
+  color: var(--color-text-primary);
+}
+
+.appt-confirm__name {
+  font-weight: var(--font-weight-bold);
+  color: var(--color-danger);
+}
+
+.appt-confirm__actions {
+  display: flex;
+  gap: var(--space-3);
+}
+
+.appt-required {
+  color: var(--color-danger);
+}

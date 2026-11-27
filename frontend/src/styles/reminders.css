@@ -1,0 +1,91 @@
+/* ============================================================
+   ElderDocAI Reminder List — Phase 6E
+   ============================================================ */
+
+.reminder-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.reminder-list__note {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+}
+
+.reminder-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.reminder-group__title {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--color-text-muted);
+}
+
+.reminder-subgroup {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.reminder-subgroup__title {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+  font-weight: var(--font-weight-medium);
+}
+
+.reminder-item {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border: var(--border-width) solid var(--border-color);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+
+.reminder-item__icon {
+  flex: 0 0 auto;
+  display: flex;
+  margin-top: 2px;
+}
+
+.reminder-item__icon--medication {
+  color: var(--color-primary);
+}
+
+.reminder-item__icon--appointment {
+  color: var(--color-info);
+}
+
+.reminder-item__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.reminder-item__title {
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-body);
+  color: var(--color-text-primary);
+  word-break: break-word;
+}
+
+.reminder-item__meta {
+  font-size: var(--font-size-body);
+  color: var(--color-text-secondary);
+  word-break: break-word;
+}
+
+.reminder-empty-actions {
+  display: flex;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+  justify-content: center;
+}

@@ -1,0 +1,134 @@
+/* ============================================================
+   ElderDocAI Medication Manager — Phase 6C
+   ============================================================ */
+
+.med-manager {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.med-feedback {
+  display: flex;
+  align-items: center;
+}
+
+.med-toolbar {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.med-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.med-item {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: var(--space-4);
+  border: var(--border-width) solid var(--border-color);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+
+.med-item__info {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.med-item__name {
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-body-lg);
+  color: var(--color-text-primary);
+}
+
+.med-item__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  font-size: var(--font-size-body);
+  color: var(--color-text-secondary);
+}
+
+.med-meta-item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.med-item__actions {
+  display: flex;
+  gap: var(--space-2);
+  flex: 0 0 auto;
+}
+
+.med-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.med-form__field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.med-form__label {
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-body);
+  color: var(--color-text-primary);
+}
+
+.med-form__input {
+  min-height: 48px;
+  padding: 0 var(--space-4);
+  border: var(--border-width) solid var(--border-color);
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-body);
+  color: var(--color-text-primary);
+  background: var(--color-surface);
+  width: 100%;
+}
+
+.med-form__input:focus-visible {
+  outline: 3px solid var(--color-primary-border);
+  outline-offset: 2px;
+  border-color: var(--color-primary-border);
+}
+
+.med-form__actions {
+  display: flex;
+  gap: var(--space-3);
+}
+
+.med-confirm {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.med-confirm__text {
+  font-size: var(--font-size-body-lg);
+  color: var(--color-text-primary);
+}
+
+.med-confirm__name {
+  font-weight: var(--font-weight-bold);
+  color: var(--color-danger);
+}
+
+.med-confirm__actions {
+  display: flex;
+  gap: var(--space-3);
+}
+
+.med-required {
+  color: var(--color-danger);
+}

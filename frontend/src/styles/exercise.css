@@ -1,0 +1,166 @@
+/* ============================================================
+   ElderDocAI Exercise Tracking — Phase 7C
+   ============================================================ */
+
+.exercise {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.exercise-toolbar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+
+.exercise-date-label {
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-primary);
+}
+
+.exercise-date-input {
+  min-height: 44px;
+  padding: 0 var(--space-3);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-body);
+  color: var(--color-text-primary);
+  background: var(--color-surface);
+}
+
+.exercise-date-input:focus-visible {
+  outline: 3px solid var(--color-primary-border);
+  outline-offset: 2px;
+}
+
+.exercise-summary {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+  font-size: var(--font-size-body-lg);
+  color: var(--color-text-primary);
+}
+
+.exercise-summary strong {
+  font-weight: var(--font-weight-bold);
+}
+
+.exercise-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.exercise-item {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: var(--space-4);
+  border: var(--border-width) solid var(--border-color);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+
+.exercise-item__info {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.exercise-item__title {
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-body-lg);
+  color: var(--color-text-primary);
+}
+
+.exercise-item__meta {
+  font-size: var(--font-size-body);
+  color: var(--color-text-secondary);
+}
+
+.exercise-item__notes {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+  word-break: break-word;
+}
+
+.exercise-item__actions {
+  display: flex;
+  gap: var(--space-2);
+  flex: 0 0 auto;
+}
+
+.exercise-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.exercise-form__field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.exercise-form__label {
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-primary);
+}
+
+.exercise-form__input {
+  min-height: 48px;
+  padding: 0 var(--space-4);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-body);
+  color: var(--color-text-primary);
+  background: var(--color-surface);
+  width: 100%;
+}
+
+.exercise-form textarea.exercise-form__input {
+  min-height: 72px;
+  padding: var(--space-3) var(--space-4);
+  resize: vertical;
+}
+
+.exercise-form__input:focus-visible {
+  outline: 3px solid var(--color-primary-border);
+  outline-offset: 2px;
+  border-color: var(--color-primary-border);
+}
+
+.exercise-form__actions {
+  display: flex;
+  gap: var(--space-3);
+}
+
+.exercise-confirm {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.exercise-confirm__text {
+  font-size: var(--font-size-body-lg);
+  color: var(--color-text-primary);
+}
+
+.exercise-confirm__name {
+  font-weight: var(--font-weight-bold);
+  color: var(--color-danger);
+}
+
+.exercise-confirm__actions {
+  display: flex;
+  gap: var(--space-3);
+}
+
+.exercise-required {
+  color: var(--color-danger);
+}

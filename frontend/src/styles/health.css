@@ -1,0 +1,56 @@
+/* ============================================================
+   ElderDocAI Health Screen — Phase 5
+   ============================================================ */
+
+.health {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.health-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.health-list-item {
+  display: flex;
+  gap: var(--space-4);
+  align-items: flex-start;
+  padding: var(--space-4);
+  border: var(--border-width) solid var(--border-color);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+
+.health-list-item__icon {
+  color: var(--color-primary);
+  flex: 0 0 auto;
+  display: flex;
+  margin-top: 2px;
+}
+
+.health-list-item__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.health-list-item__title {
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-primary);
+  font-size: var(--font-size-body-lg);
+}
+
+.health-list-item__meta {
+  font-size: var(--font-size-body);
+  color: var(--color-text-secondary);
+  word-break: break-word;
+}
+
+.health-list-item__meta-secondary {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+}

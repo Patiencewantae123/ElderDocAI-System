@@ -1,0 +1,163 @@
+/* ============================================================
+   ElderDocAI Blood Pressure Tracking — Phase 7D
+   ============================================================ */
+
+.bloodpressure {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.bp-toolbar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+
+.bp-date-label {
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-primary);
+}
+
+.bp-date-input {
+  min-height: 44px;
+  padding: 0 var(--space-3);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-body);
+  color: var(--color-text-primary);
+  background: var(--color-surface);
+}
+
+.bp-date-input:focus-visible {
+  outline: 3px solid var(--color-primary-border);
+  outline-offset: 2px;
+}
+
+.bp-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.bp-item {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: var(--space-4);
+  border: var(--border-width) solid var(--border-color);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+
+.bp-item__info {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.bp-item__reading {
+  font-weight: var(--font-weight-bold);
+  font-size: var(--font-size-h3);
+  color: var(--color-text-primary);
+}
+
+.bp-item__meta {
+  font-size: var(--font-size-body);
+  color: var(--color-text-secondary);
+}
+
+.bp-item__notes {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+  word-break: break-word;
+}
+
+.bp-item__actions {
+  display: flex;
+  gap: var(--space-2);
+  flex: 0 0 auto;
+}
+
+.bp-disclaimer {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+  background: var(--color-surface-subtle);
+  border: var(--border-width) solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: var(--space-3) var(--space-4);
+  line-height: var(--line-height-relaxed);
+}
+
+.bp-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.bp-form__field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.bp-form__label {
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-primary);
+}
+
+.bp-form__input {
+  min-height: 48px;
+  padding: 0 var(--space-4);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-body);
+  color: var(--color-text-primary);
+  background: var(--color-surface);
+  width: 100%;
+}
+
+.bp-form textarea.bp-form__input {
+  min-height: 72px;
+  padding: var(--space-3) var(--space-4);
+  resize: vertical;
+}
+
+.bp-form__input:focus-visible {
+  outline: 3px solid var(--color-primary-border);
+  outline-offset: 2px;
+  border-color: var(--color-primary-border);
+}
+
+.bp-form__actions {
+  display: flex;
+  gap: var(--space-3);
+}
+
+.bp-confirm {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.bp-confirm__text {
+  font-size: var(--font-size-body-lg);
+  color: var(--color-text-primary);
+}
+
+.bp-confirm__name {
+  font-weight: var(--font-weight-bold);
+  color: var(--color-danger);
+}
+
+.bp-confirm__actions {
+  display: flex;
+  gap: var(--space-3);
+}
+
+.bp-required {
+  color: var(--color-danger);
+}
