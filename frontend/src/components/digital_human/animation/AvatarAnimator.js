@@ -18,31 +18,31 @@ import { VISEMES } from "./lipSync";
 
 const PRESETS = {
   idle: {
-    smile: 0.3, cheekSquint: 0.14, eyeSquint: 0.12, browInnerUp: 0.06, browOuterUp: 0.04,
+    smile: 0.46, cheekSquint: 0.2, eyeSquint: 0.14, browInnerUp: 0.08, browOuterUp: 0.05,
     browDownLeft: 0, mouthPress: 0, mouthSide: 0,
     pitch: 0, yaw: 0, roll: 0, motion: 1, gazeYaw: 0, gazePitch: 0, lookAway: 0.14,
     blinkMin: 2.2, blinkMax: 5.5,
   },
   attentive: {
-    smile: 0.4, cheekSquint: 0.16, eyeSquint: 0.1, browInnerUp: 0.14, browOuterUp: 0.12,
+    smile: 0.54, cheekSquint: 0.22, eyeSquint: 0.12, browInnerUp: 0.14, browOuterUp: 0.12,
     browDownLeft: 0, mouthPress: 0, mouthSide: 0,
     pitch: 0.02, yaw: 0, roll: -0.035, motion: 0.75, gazeYaw: 0, gazePitch: 0, lookAway: 0.04,
     blinkMin: 2.5, blinkMax: 5,
   },
   listening: {
-    smile: 0.3, cheekSquint: 0.12, eyeSquint: 0.08, browInnerUp: 0.22, browOuterUp: 0.1,
+    smile: 0.4, cheekSquint: 0.16, eyeSquint: 0.08, browInnerUp: 0.22, browOuterUp: 0.1,
     browDownLeft: 0, mouthPress: 0.04, mouthSide: 0,
     pitch: 0.035, yaw: 0.015, roll: -0.06, motion: 0.65, gazeYaw: 0, gazePitch: 0, lookAway: 0.03,
     blinkMin: 2.5, blinkMax: 5,
   },
   thinking: {
-    smile: 0.12, cheekSquint: 0.05, eyeSquint: 0.14, browInnerUp: 0.3, browOuterUp: 0.06,
+    smile: 0.18, cheekSquint: 0.06, eyeSquint: 0.14, browInnerUp: 0.3, browOuterUp: 0.06,
     browDownLeft: 0.12, mouthPress: 0.2, mouthSide: 0.12,
     pitch: -0.04, yaw: -0.06, roll: 0.065, motion: 0.55, gazeYaw: -0.32, gazePitch: 0.3, lookAway: 0,
     blinkMin: 3, blinkMax: 6,
   },
   speaking: {
-    smile: 0.22, cheekSquint: 0.1, eyeSquint: 0.09, browInnerUp: 0.08, browOuterUp: 0.06,
+    smile: 0.36, cheekSquint: 0.14, eyeSquint: 0.1, browInnerUp: 0.08, browOuterUp: 0.06,
     browDownLeft: 0, mouthPress: 0, mouthSide: 0,
     pitch: 0, yaw: 0, roll: 0, motion: 1.5, gazeYaw: 0, gazePitch: 0, lookAway: 0.09,
     blinkMin: 1.8, blinkMax: 4.2,
@@ -53,6 +53,8 @@ const BLEND_KEYS = PRESET_KEYS.filter((k) => k !== "blinkMin" && k !== "blinkMax
 
 // Morph-target units per radian of eye rotation (ARKit eyeLook = 1 is ~30°).
 const EYE_UNITS_PER_RAD = 1.9;
+// The MPFB visemes are full-strength shapes; conversational speech uses ~60%.
+const VISEME_GAIN = 0.62;
 
 // ------------------------------------------------------------ noise
 function hash(n) {
@@ -367,8 +369,8 @@ export class AvatarAnimator {
     v.eyeBlinkLeft = clamp(blink + lid, 0, 1);
     v.eyeBlinkRight = clamp(blink + lid, 0, 1);
 
-    for (let i = 0; i < VISEMES.length; i++) v[VISEMES[i]] = this.viseme[i] * 0.9;
-    v.jawOpen = (this.viseme[10] + this.viseme[13] * 0.7 + this.viseme[11] * 0.4) * 0.12;
+    for (let i = 0; i < VISEMES.length; i++) v[VISEMES[i]] = this.viseme[i] * VISEME_GAIN;
+    v.jawOpen = (this.viseme[10] + this.viseme[13] * 0.7 + this.viseme[11] * 0.4) * 0.08;
 
     for (const [name, targets] of this.morphs) {
       const value = v[name] || 0;

@@ -11,6 +11,7 @@ import {
   MessageCircle,
 } from "lucide-react";
 import AvatarView from "../components/digital_human/AvatarView";
+import { createSpeechAnimator } from "../components/digital_human/animation/lipSync";
 import UserProfileCard from "../components/profile/UserProfileCard";
 import { askCareBuddy, getUserMedications } from "../services/ragApi";
 import { getReminders } from "../services/reminderApi";
@@ -54,6 +55,12 @@ export default function HomeScreen({ onNavigate }) {
   const speechRequestId = useRef(0);
   const inputRef = useRef(null);
   const messageIdRef = useRef(0);
+  // Drives the 3D assistant's lip-sync from the spoken text.
+  const avatarSpeechRef = useRef(null);
+  if (avatarSpeechRef.current === null) {
+    avatarSpeechRef.current = createSpeechAnimator();
+  }
+  const avatarSpeech = avatarSpeechRef.current;
 
   const t = {
     ko: {
@@ -198,6 +205,7 @@ export default function HomeScreen({ onNavigate }) {
     if ("speechSynthesis" in window) {
       window.speechSynthesis.cancel();
     }
+    avatarSpeech.end();
     setIsSpeaking(false);
   };
 
@@ -217,13 +225,22 @@ export default function HomeScreen({ onNavigate }) {
       voices.find((v) => v.lang.toLowerCase().startsWith(targetLang));
     if (matchedVoice) utterance.voice = matchedVoice;
     utterance.onstart = () => {
-      if (speechRequestId.current === requestId) setIsSpeaking(true);
+      if (speechRequestId.current !== requestId) return;
+      avatarSpeech.begin(text, { lang: targetLang, rate: utterance.rate });
+      setIsSpeaking(true);
+    };
+    utterance.onboundary = (event) => {
+      if (speechRequestId.current === requestId) avatarSpeech.boundary(event.charIndex);
     };
     utterance.onend = () => {
-      if (speechRequestId.current === requestId) setIsSpeaking(false);
+      if (speechRequestId.current !== requestId) return;
+      avatarSpeech.end();
+      setIsSpeaking(false);
     };
     utterance.onerror = () => {
-      if (speechRequestId.current === requestId) setIsSpeaking(false);
+      if (speechRequestId.current !== requestId) return;
+      avatarSpeech.end();
+      setIsSpeaking(false);
     };
     window.speechSynthesis.speak(utterance);
   };
@@ -504,10 +521,13 @@ export default function HomeScreen({ onNavigate }) {
             <AvatarView
               isSpeaking={isSpeaking}
               isListening={isListening}
+              isThinking={isThinking}
+              isUserTyping={query.trim().length > 0}
               response={response}
               language={lang}
               onSpeak={speakResponse}
               onStop={stopSpeech}
+              speech={avatarSpeech}
             />
             <div className="dash-chat">
               {messages.length === 0 ? (

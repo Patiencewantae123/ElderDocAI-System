@@ -1,4 +1,4 @@
-import React, { Suspense, useLayoutEffect, useState } from "react";
+import React, { Suspense, useLayoutEffect, useMemo, useState } from "react";
 import * as THREE from "three";
 import { Canvas, useLoader, useThree } from "@react-three/fiber";
 import { Environment, Lightformer, PerformanceMonitor } from "@react-three/drei";
@@ -28,12 +28,39 @@ function CameraRig() {
   return null;
 }
 
+/** Key light with a tight soft-shadow frustum around the head and shoulders. */
+function KeyLight() {
+  const target = useMemo(() => new THREE.Object3D(), []);
+  return (
+    <>
+      <primitive object={target} position={[0, FRAMING.centerY + 0.05, 0.05]} />
+      <directionalLight
+        position={[1.3, 2.75, 2.6]}
+        target={target}
+        intensity={1.9}
+        color="#fff7f0"
+        castShadow
+        shadow-mapSize={[1024, 1024]}
+        shadow-bias={-0.0003}
+        shadow-normalBias={0.012}
+        shadow-radius={4}
+        shadow-camera-left={-0.45}
+        shadow-camera-right={0.45}
+        shadow-camera-top={0.45}
+        shadow-camera-bottom={-0.45}
+        shadow-camera-near={0.5}
+        shadow-camera-far={6}
+      />
+    </>
+  );
+}
+
 /** Soft clinical studio: warm key, cool fill, cyan rims, IBL for skin and eyes. */
 function StudioLighting() {
   return (
     <>
       <hemisphereLight args={["#f5fbff", "#cbd8e6", 0.45]} />
-      <directionalLight position={[1.3, 2.7, 2.6]} intensity={1.9} color="#fff4ea" />
+      <KeyLight />
       <directionalLight position={[-2.2, 1.9, 1.6]} intensity={0.6} color="#dbeafe" />
       <directionalLight position={[-0.9, 2.3, -2.2]} intensity={1.7} color="#bdefff" />
       <directionalLight position={[1.1, 2.1, -2.0]} intensity={1.1} color="#e0f2fe" />
@@ -65,6 +92,7 @@ export default function AvatarStage({ state, speech, reactionKey, reducedMotion,
       style={{ position: "absolute", inset: 0 }}
       aria-hidden="true"
       dpr={dpr}
+      shadows="soft"
       frameloop={active ? "always" : "never"}
       camera={{ fov: 20, position: [0, FRAMING.centerY, FRAMING.distance] }}
       gl={{

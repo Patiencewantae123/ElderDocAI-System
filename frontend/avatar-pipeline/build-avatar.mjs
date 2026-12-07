@@ -52,12 +52,13 @@ const gx = (x) => (x - G.x0) * G.pxPerM;
 const gy = (y) => (G.y1 - y) * G.pxPerM;
 const mm = (v) => v * (G.pxPerM / 1000);
 
-// Coat geometry (metres)
+// Coat geometry (metres). Lapels run up past the neckline (the mesh clips
+// them), so the collar wraps the neck and only the V shows the scrub top.
 const lapel = (s) => [
-  [s * 0.036, 1.452], // inner top, beside the neck
-  [s * 0.012, 1.272], // bottom of the V
-  [s * 0.094, 1.338], // lapel point
-  [s * 0.07, 1.464], // outer top, at the shoulder seam
+  [s * 0.05, 1.5], // inner top
+  [s * 0.01, 1.282], // bottom of the V
+  [s * 0.096, 1.342], // lapel point
+  [s * 0.084, 1.5], // outer top
 ];
 const PLACKET_X = 0.011;
 const BUTTONS_Y = [1.232, 1.148, 1.064, 0.982];
@@ -120,12 +121,10 @@ function drawColourDecal() {
   // Scrub top visible inside the V opening (and above it, up to the neck rib)
   ctx.fillStyle = SCRUB;
   pathPoly(ctx, [
-    [-0.036, 1.452],
-    [-0.036, 1.52],
-    [0.036, 1.52],
-    [0.036, 1.452],
-    [0.012, 1.272],
-    [-0.012, 1.272],
+    [-0.056, 1.52],
+    [0.056, 1.52],
+    [0.012, 1.276],
+    [-0.012, 1.276],
   ]);
   ctx.fill();
   // subtle knit variation on the scrub (seeded, so builds are reproducible)
@@ -166,8 +165,8 @@ function drawColourDecal() {
     ctx.clip();
     // gentle roll shading inside the lapel, light from above
     const grad = ctx.createLinearGradient(gx(s * 0.03), gy(1.46), gx(s * 0.09), gy(1.3));
-    grad.addColorStop(0, "rgba(255,255,255,0.55)");
-    grad.addColorStop(1, "rgba(200,212,226,0.18)");
+    grad.addColorStop(0, "rgba(255,255,255,0.5)");
+    grad.addColorStop(1, "rgba(214,224,236,0.14)");
     ctx.fillStyle = grad;
     ctx.fillRect(0, 0, G.w, G.h);
     ctx.restore();
@@ -530,6 +529,45 @@ async function buildSuitTextures(prim, diffusePng, normalPng) {
   return { diffuseWebp, normalWebp };
 }
 
+/**
+ * The source "brown" iris is a saturated red-brown and the sclera is pink,
+ * which reads as bloodshot on screen. Recolour to a warm natural brown iris
+ * with a soft limbal ring and a clean, slightly warm sclera.
+ */
+async function recolorEyes(png) {
+  const { data, width, height } = await toRGBA(png);
+  const s = width / 1024;
+  const irises = [[724 * s, 302 * s], [300 * s, 724 * s]];
+  const R = 128 * s;
+  for (let y = 0; y < height; y++)
+    for (let x = 0; x < width; x++) {
+      const i = (y * width + x) * 4;
+      if (data[i + 3] === 0) continue;
+      const Y = (0.2126 * data[i] + 0.7152 * data[i + 1] + 0.0722 * data[i + 2]) / 255;
+      const dist = Math.min(...irises.map(([cx, cy]) => Math.hypot(x - cx, y - cy))) / R;
+      if (dist < 1.08) {
+        const limbal = dist > 0.8 ? 1 - Math.min(1, (dist - 0.8) / 0.2) * 0.5 : 1;
+        const g = 1.45 * limbal;
+        const iris = [Y * 1.35 * g, Y * 0.95 * g, Y * 0.62 * g];
+        const blend = dist < 1 ? 1 : 1 - (dist - 1) / 0.08; // feather into the sclera
+        const sc = sclera(data, i, Y, 0);
+        for (let k = 0; k < 3; k++) data[i + k] = 255 * clamp01(iris[k] * blend + sc[k] * (1 - blend));
+      } else {
+        const sc = sclera(data, i, Y);
+        for (let k = 0; k < 3; k++) data[i + k] = 255 * clamp01(sc[k]);
+      }
+    }
+  return sharp(data, { raw: { width, height, channels: 4 } }).png().toBuffer();
+}
+
+function sclera(data, i, Y, keep = 0.18) {
+  // `keep` retains a little of the original veining colour
+  const out = [];
+  for (let k = 0; k < 3; k++) out.push((Y * (1 - keep) + (data[i + k] / 255) * keep) * 1.08);
+  out[2] *= 0.985;
+  return out;
+}
+
 async function webp(buf, size, { alpha = false, quality = 85 } = {}) {
   let img = sharp(buf);
   const meta = await img.metadata();
@@ -568,7 +606,12 @@ suitMesh.setName("clinical_outfit");
 byName(materials, "eyebrows").setBaseColorFactor([toLinear(62), toLinear(43), toLinear(32), 1]).setRoughnessFactor(0.75);
 byName(materials, "eyelashes").setBaseColorFactor([toLinear(34), toLinear(25), toLinear(20), 1]).setRoughnessFactor(0.75);
 
-// 3. Remaining textures -> WebP at sizes suited to a head-and-shoulders view
+// 3. Natural eye colour
+const eyeTex = byName(materials, "high-poly").getBaseColorTexture();
+eyeTex.setImage(await recolorEyes(eyeTex.getImage()));
+if (PREVIEW_DIR) await sharp(eyeTex.getImage()).resize(400).toFile(`${PREVIEW_DIR}/eye.png`);
+
+// 4. Remaining textures -> WebP at sizes suited to a head-and-shoulders view
 const plan = [
   ["female_diffuse", 2048, false, 86],
   ["eye", 1024, true, 90],
@@ -584,7 +627,7 @@ for (const tex of root.listTextures()) {
 }
 doc.createExtension(EXTTextureWebP).setRequired(true);
 
-// 4. Geometry compression (keeps skin weights and all morph targets)
+// 5. Geometry compression (keeps skin weights and all morph targets)
 await doc.transform(dedup(), prune(), meshopt({ encoder: MeshoptEncoder, level: "medium" }));
 
 await mkdir(OUT_DIR, { recursive: true });

@@ -7,6 +7,7 @@ import './styles/components.css';
 import './styles/layout.css';
 import './styles/dashboard.css';
 import './styles/assistant.css';
+import './styles/avatar.css';
 import './styles/health.css';
 import './styles/medications.css';
 import './styles/appointments.css';

@@ -18,6 +18,10 @@ function prepareMaterials(root) {
     obj.frustumCulled = false;
     const src = obj.material;
     const name = src.name || "";
+    // Thin strands (brows, lashes) would only add shadow noise.
+    const solid = name.includes("body") || name.includes("clinical_outfit") || name.includes("ponytail");
+    obj.castShadow = solid;
+    obj.receiveShadow = !name.includes("eyebrows") && !name.includes("eyelashes");
     let mat;
     if (name.includes("body")) {
       // skin: soft sheen reads as natural micro-surface (peach fuzz)
@@ -59,7 +63,10 @@ function prepareMaterials(root) {
         mat.envMapIntensity = 0.7;
         mat.alphaToCoverage = true;
       } else if (name.includes("teeth")) {
-        mat.roughness = 0.3;
+        // natural enamel tone instead of bright white
+        mat.roughness = 0.35;
+        mat.color.setRGB(0.82, 0.78, 0.72);
+        mat.envMapIntensity = 0.5;
       } else if (name.includes("tongue")) {
         mat.roughness = 0.45;
       }
