@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import AvatarView from "../components/digital_human/AvatarView";
 import { createSpeechAnimator } from "../components/digital_human/animation/lipSync";
+import { pickAssistantVoice } from "../components/voice_interface/voiceSelection";
 import UserProfileCard from "../components/profile/UserProfileCard";
 import { askCareBuddy, getUserMedications } from "../services/ragApi";
 import { getReminders } from "../services/reminderApi";
@@ -219,11 +220,13 @@ export default function HomeScreen({ onNavigate }) {
     const utterance = new SpeechSynthesisUtterance(text);
     utterance.lang = targetLang === "ko" ? "ko-KR" : "en-US";
     utterance.rate = 0.85;
-    const locale = targetLang === "ko" ? "ko-KR" : "en-US";
-    const matchedVoice =
-      voices.find((v) => v.lang.toLowerCase() === locale.toLowerCase()) ||
-      voices.find((v) => v.lang.toLowerCase().startsWith(targetLang));
-    if (matchedVoice) utterance.voice = matchedVoice;
+    // The assistant is a woman: use a female voice for the language.
+    const { voice, female } = pickAssistantVoice(voices, targetLang);
+    if (voice) {
+      utterance.voice = voice;
+      // Only male/unknown voices installed for this language: lighten the pitch.
+      if (!female) utterance.pitch = 1.15;
+    }
     utterance.onstart = () => {
       if (speechRequestId.current !== requestId) return;
       avatarSpeech.begin(text, { lang: targetLang, rate: utterance.rate });

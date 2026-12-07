@@ -239,6 +239,8 @@ The dashboard's AI Assistant card shows **Minji**, a 3D care assistant rendered 
 | Speaking (text-to-speech) | Viseme lip-sync (English graphemes and Korean Hangul jamo), speech-driven head emphasis and brow raises; cyan glow and equalizer "Speaking" indicator |
 | New answer | Short nod and smile |
 
+Answers are read aloud in a **female voice** to match Minji (`frontend/src/components/voice_interface/voiceSelection.js`). Natural female voices are preferred where the browser offers them: Edge's Aria/Jenny (English) and SunHi (Korean), Chrome's Google voices, or Samantha/Yuna on macOS. Otherwise the app uses the Windows voices Zira (English) and Heami (Korean). If a language has only male voices installed, the pitch is raised slightly.
+
 **Implementation** (`frontend/src/components/digital_human/`)
 
 | File | Role |
