@@ -75,7 +75,7 @@ const KO_FINAL = [
 
 // -------------------------------------------------------------- English
 const EN_DIGRAPHS = {
-  th: [["TH", 0.9]],
+  th: [["TH", 0.5]], // full TH protrudes the tongue too far on MPFB faces
   sh: [["CH", 0.9]],
   ch: [["CH", 0.9]],
   ph: [["FF", 0.9]],
