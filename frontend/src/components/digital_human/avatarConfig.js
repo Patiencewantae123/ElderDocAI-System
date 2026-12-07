@@ -12,8 +12,8 @@ export const AVATAR_MODEL_URL =
 
 /** Head-and-shoulders framing, in metres (model is ~1.77 m tall, faces +Z). */
 export const FRAMING = {
-  centerY: 1.475, // vertical centre of the shot
-  height: 0.7, // minimum visible height
+  centerY: 1.49, // vertical centre of the shot
+  height: 0.75, // minimum visible height (leaves headroom for the status pill)
   width: 0.56, // minimum visible width
   distance: 2.1, // camera distance (long lens = flattering portrait)
   cameraLift: 0.06, // camera slightly above the frame centre

@@ -31,7 +31,7 @@ const COPY = {
     speaking: "말하는 중",
     listening: "듣는 중",
     thinking: "생각하는 중",
-    ready: "도와드릴 준비가 되었어요",
+    ready: "준비되었어요",
     loading: "어시스턴트를 준비하고 있어요",
     stop: "음성 정지",
     replay: "음성 다시 듣기",

@@ -37,7 +37,7 @@ function KeyLight() {
       <directionalLight
         position={[1.3, 2.75, 2.6]}
         target={target}
-        intensity={1.9}
+        intensity={2.6}
         color="#fff7f0"
         castShadow
         shadow-mapSize={[1024, 1024]}
@@ -59,16 +59,16 @@ function KeyLight() {
 function StudioLighting() {
   return (
     <>
-      <hemisphereLight args={["#f5fbff", "#cbd8e6", 0.45]} />
+      <hemisphereLight args={["#f5fbff", "#cbd8e6", 0.3]} />
       <KeyLight />
       <directionalLight position={[-2.2, 1.9, 1.6]} intensity={0.6} color="#dbeafe" />
       <directionalLight position={[-0.9, 2.3, -2.2]} intensity={1.7} color="#bdefff" />
       <directionalLight position={[1.1, 2.1, -2.0]} intensity={1.1} color="#e0f2fe" />
       <Environment resolution={256} frames={1}>
-        <Lightformer form="rect" intensity={2.4} color="#ffffff" position={[0, 4, 3]} scale={[6, 2.5, 1]} />
-        <Lightformer form="ring" intensity={2.2} color="#ffffff" position={[0.35, 1.9, 3.2]} scale={0.7} />
-        <Lightformer form="rect" intensity={0.9} color="#d6f1ff" position={[-3.5, 1.8, 0.8]} scale={[3, 2, 1]} />
-        <Lightformer form="rect" intensity={1.2} color="#e8f8ff" position={[3.5, 1.8, -0.6]} scale={[3, 2, 1]} />
+        <Lightformer form="rect" intensity={1.5} color="#ffffff" position={[0, 4, 3]} scale={[6, 2.5, 1]} />
+        <Lightformer form="ring" intensity={1.8} color="#ffffff" position={[0.35, 1.9, 3.2]} scale={0.7} />
+        <Lightformer form="rect" intensity={0.55} color="#d6f1ff" position={[-3.5, 1.8, 0.8]} scale={[3, 2, 1]} />
+        <Lightformer form="rect" intensity={0.8} color="#e8f8ff" position={[3.5, 1.8, -0.6]} scale={[3, 2, 1]} />
         <Lightformer form="rect" intensity={0.7} color="#a5e9ff" position={[0, 1.6, -3.5]} scale={[5, 2.5, 1]} />
         <Lightformer form="rect" intensity={0.35} color="#e2e8f0" position={[0, -2.5, 1]} scale={[6, 3, 1]} />
       </Environment>
@@ -100,7 +100,7 @@ export default function AvatarStage({ state, speech, reactionKey, reducedMotion,
         alpha: true,
         powerPreference: "high-performance",
         toneMapping: THREE.NeutralToneMapping,
-        toneMappingExposure: 1.05,
+        toneMappingExposure: 1.0,
       }}
     >
       <PerformanceMonitor

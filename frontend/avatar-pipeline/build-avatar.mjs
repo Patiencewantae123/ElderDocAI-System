@@ -160,6 +160,11 @@ function drawColourDecal() {
     ctx.fill();
     ctx.restore();
 
+    // opaque coat fabric: the lapel covers the scrub collar beneath it
+    ctx.fillStyle = "#f7fafd";
+    pathPoly(ctx, pts);
+    ctx.fill();
+
     ctx.save();
     pathPoly(ctx, pts);
     ctx.clip();
@@ -438,6 +443,10 @@ async function buildSuitTextures(prim, diffusePng, normalPng) {
         const isRib = r < 24 && b > r + 80 && !inLogo;
         if (isOrange && !inLogo) {
           d.set(PIPING_RGB, i);
+        } else if (isRib && x < 1100) {
+          // back of the neck: white coat collar band
+          const v = 0.93 + (lum(i) - 0.2) * 0.4;
+          d[i] = 255 * COAT[0] * v; d[i + 1] = 255 * COAT[1] * v; d[i + 2] = 255 * COAT[2] * v;
         } else if (isRib) {
           const v = 0.92 + (lum(i) - 0.2) * 0.6;
           d[i] = SCRUB_RGB[0] * v; d[i + 1] = SCRUB_RGB[1] * v; d[i + 2] = SCRUB_RGB[2] * v;
@@ -471,8 +480,10 @@ async function buildSuitTextures(prim, diffusePng, normalPng) {
     const c = sampleBilinear(decalImg, sxp, syp);
     if (c && c[3] > 0) {
       const a = c[3] / 255, i = t * 4;
-      // keep fabric texture under opaque paint by modulating with base luminance
-      const fabric = 0.9 + 0.1 * Math.min(1.1, (0.2126 * base[i] + 0.7152 * base[i + 1] + 0.0722 * base[i + 2]) / 245);
+      // keep the coat's fabric texture under opaque paint (but not the
+      // darker collar rib, which would show through as a band)
+      const baseLum = (0.2126 * base[i] + 0.7152 * base[i + 1] + 0.0722 * base[i + 2]) / 255;
+      const fabric = baseLum > 0.75 ? 0.9 + 0.1 * Math.min(1.1, baseLum / 0.96) : 0.985;
       d[i] = base[i] * (1 - a) + c[0] * fabric * a;
       d[i + 1] = base[i + 1] * (1 - a) + c[1] * fabric * a;
       d[i + 2] = base[i + 2] * (1 - a) + c[2] * fabric * a;
