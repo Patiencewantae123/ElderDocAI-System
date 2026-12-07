@@ -15,7 +15,7 @@ This repository also contains the frozen GeriLit-Gold v1.1 benchmark and Experim
 | Reliability gating | Five-dimensional reliability score (authority, relevance, support, coverage, consistency; weights 0.3/0.3/0.2/0.1/0.1) with accept/refine/re-retrieve/reject policy (`config/reliability_config.json`) |
 | Care-state adaptation | Deterministic care-state estimator from real user inputs (profile, medications, appointments, conversation history); no synthetic data; states: no-data/stable/low/moderate/high activity |
 | Application backend | FastAPI with `POST /ask` question-answering endpoint plus profile, medication, appointment, check-in, exercise, and blood-pressure routers |
-| Frontend | React UI consuming the backend API |
+| Frontend | React UI consuming the backend API, with a real-time 3D AI care assistant (animated avatar with lip-sync) on the dashboard; see [§9.1](#91-3d-ai-care-assistant-avatar) |
 | Research evaluation | Frozen GeriLit-Gold v1.1 benchmark (121 questions, 45 PMCIDs, 116 gold chunks) with Experiments 1–5, judge reproducibility, confidence intervals, and human calibration |
 
 ---
@@ -48,6 +48,7 @@ The FastAPI backend (`api/main.py`) exposes `POST /ask` and connects the RAG ser
 | Sparse retrieval | `rank-bm25==0.2.2` |
 | Reranking | `transformers==5.14.1`, `torch==2.13.0`, `tokenizers==0.22.2` |
 | Frontend | React (`react-scripts==5.0.1`) |
+| 3D assistant | `three@0.172`, `@react-three/fiber@8`, `@react-three/drei@9`; CC0 MPFB/MakeHuman GLB avatar with ARKit blendshapes and Oculus visemes |
 
 See `requirements.txt` for the full pinned dependency list (54 packages).
 
@@ -96,10 +97,13 @@ ElderDocAI-System-clean/
 │   ├── src/
 │   │   ├── App.js, index.js
 │   │   ├── components/, screens/, services/, ui/, voice_interface/, layout/
+│   │   ├── components/digital_human/  # 3D AI care assistant (avatar, animation, lip-sync)
 │   │   ├── services/ragApi.js     # /ask client
 │   │   ├── services/dailyCareApi.js   # check-in / exercise / blood-pressure clients
 │   │   └── services/reminderApi.js    # reminder client
 │   ├── public/
+│   │   └── models/elderdoc-assistant.glb  # 3D assistant model (CC0, ~4.8 MB)
+│   ├── avatar-pipeline/           # optional: rebuilds the avatar GLB from its CC0 source
 │   ├── package.json
 │   ├── package-lock.json
 │   └── .env.example               # REACT_APP_API_URL=http://127.0.0.1:8000
@@ -110,6 +114,7 @@ ElderDocAI-System-clean/
 │   ├── gold_qa_extended.json      # extended gold QA results
 │   ├── raw_documents/             # source documents (caregiver manuals, healthy aging, hospital FAQs, medication info)
 │   └── evaluation_results/        # prior experiment result sets
+├── docs/screenshots/avatar/       # 3D assistant screenshots used in this README
 ├── datasets/
 │   ├── elderdocai_geriLit/        # GeriLit corpus build recipe + frozen artifacts
 │   │   ├── discover_candidates.py, select_candidates.py, download_fulltext.py
@@ -195,17 +200,68 @@ Create a user profile first via `POST /profile/` if you want profile-informed re
 
 ```bash
 cd frontend
+npm install
 npm start
 ```
 
-The React development server runs on `http://localhost:5173` (or the next available port) and calls the backend at `REACT_APP_API_URL` (default `http://127.0.0.1:8000`).
+The React development server runs on `http://localhost:3000` and calls the backend at `REACT_APP_API_URL` (default `http://127.0.0.1:8000`). Port 3000 is one of the origins the backend's CORS settings allow.
 
-To build for production:
+To build for production, or to run the frontend unit tests:
 
 ```bash
 cd frontend
 npm run build
+npm test -- --watchAll=false
 ```
+
+### 9.1 3D AI Care Assistant (Avatar)
+
+The dashboard's AI Assistant card shows **Minji**, a 3D care assistant rendered in real time with three.js (React Three Fiber). She is a full skinned, blendshape-animated 3D model, not a static image. She reacts to the conversation and lip-syncs the answers that the app reads aloud.
+
+| Ready (idle) | Thinking (question sent) | Speaking (answer read aloud) |
+|:---:|:---:|:---:|
+| ![3D assistant idle](docs/screenshots/avatar/avatar-idle.png) | ![3D assistant thinking](docs/screenshots/avatar/avatar-thinking.png) | ![3D assistant speaking](docs/screenshots/avatar/avatar-speaking.png) |
+
+![Dashboard chat with the 3D assistant speaking](docs/screenshots/avatar/dashboard-chat-speaking.png)
+
+| Mobile (Korean) | Tablet |
+|:---:|:---:|
+| ![Mobile layout](docs/screenshots/avatar/mobile-korean.png) | ![Tablet layout](docs/screenshots/avatar/tablet.png) |
+
+**Behaviour**
+
+| Conversation state | What the assistant does |
+|---|---|
+| Idle | Gentle smile, breathing, subtle head and body motion, natural blinking (including occasional double blinks), eye saccades with eye-contact stabilisation |
+| User typing | Attentive: leans in slightly, warmer smile |
+| Listening (microphone) | Head tilt, empathetic brows, small nods; amber status |
+| Thinking (waiting for `/ask`) | Acknowledging nod, looks up and aside, thoughtful brows and lips; "Thinking…" status |
+| Speaking (text-to-speech) | Viseme lip-sync (English graphemes and Korean Hangul jamo), speech-driven head emphasis and brow raises; cyan glow and equalizer "Speaking" indicator |
+| New answer | Short nod and smile |
+
+**Implementation** (`frontend/src/components/digital_human/`)
+
+| File | Role |
+|---|---|
+| `AvatarView.jsx` | Assistant panel: status pill and speaking indicator, replay/stop control, loading progress, WebGL2 check, error boundary and fallback, pauses rendering when off screen |
+| `AvatarStage.jsx` | Lazy-loaded R3F canvas: studio lighting with soft shadows, image-based lighting, responsive head-and-shoulders camera, adaptive resolution |
+| `AvatarModel.jsx` | Loads the meshopt-compressed GLB, sets up skin, eye, hair and fabric materials, runs the animator every frame |
+| `animation/AvatarAnimator.js` | Procedural animation: pose, breathing, head motion, gaze, blinks, expressions, gestures, visemes |
+| `animation/lipSync.js` | Text-to-viseme timeline synchronised with SpeechSynthesis word boundaries; `attachAudio()` for audio-driven lip-sync |
+
+The 3D code is split into its own bundle chunk, so the rest of the dashboard loads as before. If WebGL2 is not available or the model fails to load, the card shows a clearly labelled notice ("3D view unavailable") with a retry option. Chat and voice keep working. The backend API, RAG pipeline and database are not changed.
+
+**Model and license.** `frontend/public/models/elderdoc-assistant.glb` (~4.8 MB) is built from the CC0 MPFB/MakeHuman avatar in [met4citizen/TalkingHead](https://github.com/met4citizen/TalkingHead). It has a Mixamo-compatible rig, 51 ARKit blendshapes and all 15 Oculus visemes. The build re-textures it with a white clinical coat and the ElderDocAI logo. To reproduce the model or swap in another one, see [`frontend/avatar-pipeline/README.md`](frontend/avatar-pipeline/README.md). To use a different GLB without rebuilding, set `REACT_APP_AVATAR_MODEL_URL` in `frontend/.env`.
+
+**Future voice interaction.** Lip-sync accepts real audio as well as browser speech. For server-side TTS audio or a realtime voice stream:
+
+```js
+const detach = avatarSpeech.attachAudio(audioElementOrMediaStream); // mouth follows the audio
+// ... later
+detach();
+```
+
+`avatarSpeech` is the `SpeechAnimator` that `HomeScreen.jsx` creates and passes to `<AvatarView speech={...} />`.
 
 ---
 

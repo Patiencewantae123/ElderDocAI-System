@@ -1,0 +1,11 @@
+elderdoc-assistant.glb
+======================
+
+Derived from "mpfb.glb" by met4citizen/TalkingHead
+(https://github.com/met4citizen/TalkingHead, commit 6318ff8c798e4a661fcd70c9373c4ab789c822bb),
+created with Blender and MPFB (MakeHuman Plugin for Blender).
+Source license: CC0 1.0 Universal (public domain dedication).
+
+Modifications (clinical coat re-texture, eye recolour, texture and geometry
+compression) were made for ElderDocAI; see frontend/avatar-pipeline/README.md.
+The ElderDocAI name and logo shown on the coat belong to the ElderDocAI project.
